@@ -1,5 +1,6 @@
 using Api.Data;
 using Api.Services;
+using Api.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,6 +16,7 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<ReportService>();
 builder.Services.AddScoped<TestService>();
 builder.Services.AddScoped<DiscountService>();
+builder.Services.AddScoped<IExternalPaymentService, ExternalPaymentService>();
 
 var app = builder.Build();
 

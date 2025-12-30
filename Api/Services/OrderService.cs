@@ -17,13 +17,10 @@ public class OrderService
 
     public async Task<List<Order>> GetAllOrdersWithCustomers()
     {
-        var orders = await _context.Orders.ToListAsync();
-        
-        foreach (var order in orders)
-        {
-            order.Customer = await _context.Customers.FirstOrDefaultAsync(c => c.Id == order.CustomerId);
-        }
-        
+        var orders = await _context.Orders
+            .Include(x => x.Customer)
+            .ToListAsync();
+
         return orders;
     }
 

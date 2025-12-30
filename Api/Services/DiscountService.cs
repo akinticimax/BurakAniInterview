@@ -12,12 +12,20 @@ public class DiscountService
         if (isVipCustomer)
             discountPercentage += 10;
 
-        if (totalOrderCount >= 20)
-            discountPercentage += 15;
-        else if (totalOrderCount >= 10)
-            discountPercentage += 10;
-        else if (totalOrderCount >= 5)
-            discountPercentage += 5;
+        switch (totalOrderCount % 20)
+        {
+            case 5:
+                 discountPercentage += 5;
+                break;
+            case 10:
+                 discountPercentage += 10;
+                break;
+            case 20:
+                 discountPercentage += 15;
+                break;
+            default:
+                break;
+        }
 
         discountPercentage = Math.Min(discountPercentage, 25);
 

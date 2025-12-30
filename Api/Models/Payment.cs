@@ -10,5 +10,13 @@ public class Payment
     public string TransactionId { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
     public DateTime? ProcessedAt { get; set; }
+    public string CardNumber { get; set; }
+
+    public void MaskSensitiveData()
+    {
+        var maskedCardNumber = new string(CardNumber.Substring(0, 6) + ('*', CardNumber.Length - 4) + CardNumber.Substring(CardNumber.Length - 4));
+
+        CardNumber = maskedCardNumber;
+    }
 }
 
