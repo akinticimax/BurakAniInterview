@@ -26,17 +26,19 @@ public class TestService
 
     public async Task<decimal> ProcessOrderTotal(int orderId)
     {
-        var order = await _context.Orders.AsNoTracking().FirstOrDefaultAsync(o => o.Id == orderId);
-        int customerId = order.CustomerId;
-        UpdateOrder(order, customerId);
+        var order = await _context.Orders.FirstOrDefaultAsync(o => o.Id == orderId);
+
+        UpdateOrder(order);
+
         await _context.SaveChangesAsync();
+
         return order.TotalAmount;
     }
 
-    private void UpdateOrder(Order order, int customerId)
+    private void UpdateOrder(Order order)
     {
         order.TotalAmount += 50;
-        customerId = 0;
+        order.CustomerId = 0;
     }
 }
 
